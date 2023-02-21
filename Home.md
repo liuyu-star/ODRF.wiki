@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# ODRF <a href='https://liuyu-star.github.io/ODRF'><img src='man/figures/logo.png' align="right" height="139" /></a>
+# ODRF <a href='https://liuyu-star.github.io/ODRF'><img src='https://github.com/liuyu-star/ODRF/man/figures/logo.png' align="right" height="139" /></a>
 
 <!-- badges: start -->
 
@@ -190,7 +190,7 @@ forest
 plot(tree)
 ```
 
-<img src="man/figures/README-plot-1.png" width="100%" />
+<img src="https://github.com/liuyu-star/ODRF/man/figures/README-plot-1.png" width="100%" />
 
 ## Getting help
 
