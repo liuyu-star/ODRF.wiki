@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# ODRF <a href='https://liuyu-star.github.io/ODRF/'a>
+# ODRF <a href='https://liuyu-star.github.io/ODRF/'>
 ![ODRF](https://github.com/liuyu-star/ODRF/blob/main/man/figures/logo.png)
 
 <!-- badges: start -->
