@@ -1,46 +1,54 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# ODRF <a href='https://liuyu-star.github.io/ODRF'><img src='https://github.com/liuyu-star/ODRF/man/figures/logo.png' align="right" height="139" /></a>
+# ODRF <a href='https://liuyu-star.github.io/ODRF/'><img ![](https://github.com/liuyu-star/ODRF/blob/main/man/figures/logo.png) align="right" height="139" /></a>
 
 <!-- badges: start -->
 
-[![Codecov test
-coverage](https://codecov.io/gh/liuyu-star/ODRF/branch/main/graph/badge.svg)](https://app.codecov.io/gh/liuyu-star/ODRF?branch=main)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/ODRF)](https://CRAN.R-project.org/package=ODRF)
 [![R-CMD-check](https://github.com/liuyu-star/ODRF/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/liuyu-star/ODRF/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://github.com/liuyu-star/ODRF/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/liuyu-star/ODRF/actions/workflows/pkgdown.yaml)
 [![Lifecycle:
 stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- badges: end -->
 
-The goal of ODRF is to supplement classical CART and random forests for
-classification and regression. The use of linear combinations of
-predictors as splitting variables is one of the important extensions of
-CART and is known as Oblique Decision Trees (ODT) and ODT-based Random
-Forests (ODRF).
+ODRF implements the well-known Oblique Decision Tree (ODT) and ODT-based
+Random Forest (ODRF), which uses linear combinations of predictors as
+partitioning variables for both traditional CART and Random Forest. A
+number of modifications have been adopted in the implementation; some
+new functions are also provided. <!--
+The goal of ODRF is to supplement classical CART and random forests for classification and regression. The use of linear combinations of predictors as splitting variables is one of the important extensions of CART and is known as Oblique Decision Trees (ODT) and ODT-based Random Forests (ODRF).
+-->
+
+<!--
+[![Codecov test coverage](https://codecov.io/gh/liuyu-star/ODRF/branch/main/graph/badge.svg)](https://app.codecov.io/gh/liuyu-star/ODRF?branch=main)
+-->
+<!--
+The ODRF R package allows users to define their own functions to find the projections of at each node, which is essential to the performance of the forests. We also provide a complete comparison and analysis for other ODT and ODRF. You can learn more about them in `vignette("ODRF")`.
+-->
 
 ## Overview
 
-The ODRF [R Package](https://cran.r-project.org/) consists of the S3
-method as follows:
+The ODRF [R package](https://cran.r-project.org/) consists of the
+following main functions:
 
 - `ODT()` classification and regression using an ODT in which each node
   is split by a linear combination of predictors.
-- `ODRF()` classification and regression implemented by the ODRF. It’s
-  an extension of random forest and include random forest as a special
-  case.
-- `Online()` online structural training to update existing `ODT` and
-  `ODRF` by using batches of data.
-- `prune()` prune `ODT` from bottom to top with validation data based on
+- `ODRF()` classification and regression implemented by the ODRF It’s an
+  extension of random forest based on ODT() and includes random forest
+  as a special case.
+- `Online()` online training to update existing ODT and ODRF by using
+  new data sets.
+- `prune()` prune ODT from bottom to top with validation data based on
   prediction error.
-- `print()`, `predict()` and `plot()` the base R functions in the base R
-  Package to class `ODT` and `ODRF`.
+- `print()`, predict() and plot() the base R functions in the base R
+  Package to class ODT and ODRF.
 
-The ODRF R package allows users to define their own functions to find
-the projections of at each node, which is essential to the performance
-of the forests. We also provide a complete comparison and analysis for
-other ODT and ODRF. You can learn more about them in `vignette("ODRF")`.
+`ODRF` allows users to define their own functions to find the
+projections at each node, which is essential to the performance of the
+forests. We also provide a complete comparison and analysis for other
+ODT and ODRF, more details are available in vignette(“ODRF”).
 
 ## Installation
 
@@ -56,7 +64,7 @@ devtools::install_github("liuyu-star/ODRF")
 
 We show how to use the ODRF package with examples.
 
-### Classification and regression with functions `ODT()` and `ODRF()`
+### Classification and regression with functions ODT() and ODRF()
 
 Classification with Oblique Decision Randome Forest.
 
@@ -144,13 +152,13 @@ print(c(
 ```
 
 As shown in the classification and regression results above, the
-training data `train_data` is divided into two batches equally, then the
-first batch is used to train `ODT` and `ODRF`, and the second batch is
-used to update the model by `online()`. The error after the model update
-is significantly smaller than that of one batch of data
+training data train_data is divided into two batches equally, then the
+first batch is used to train ODT and ODRF, and the second batch is used
+to update the model by online(). The error after the model update is
+significantly smaller than that of one batch of data
 alone.<!-- , and the model is also pruned by `prune()` and the same effect is achieved.-->
 
-### Print the tree structure of class `ODT` and the model estimation error of class `ODRF`
+### Print the tree structure of class ODT and the model estimation error of class ODRF
 
 ``` r
 data(iris, package = "datasets")
@@ -184,13 +192,13 @@ forest
 #> virginica       0          3        47  0.05999988
 ```
 
-### Plot the tree structure of class `ODT`
+### Plot the tree structure of class ODT
 
 ``` r
 plot(tree)
 ```
 
-<img src="https://github.com/liuyu-star/ODRF/man/figures/README-plot-1.png" width="100%" />
+<img ![](https://github.com/liuyu-star/ODRF/blob/main/man/figures/README-plot-1.png) width="100%" />
 
 ## Getting help
 
